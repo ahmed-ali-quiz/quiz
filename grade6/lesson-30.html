@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2a1363"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مسابقة"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<title>مسابقة الدراسات الاجتماعية</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;min-height:100%;font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;color:#fff;overflow-x:hidden}
+body{background:linear-gradient(180deg,#140a4a 0%,#2a1363 35%,#6a2c9b 65%,#d9467f 92%,#ffb36b 100%);background-attachment:fixed;min-height:100vh}
+#sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.st{position:absolute;background:#fff;border-radius:50%;animation:tw 2.5s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+.shoot{position:absolute;width:120px;height:3px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-30deg);opacity:0;animation:sh 7s infinite}
+@keyframes sh{0%{opacity:0;transform:translate(0,0) rotate(-30deg)}3%{opacity:1}12%{opacity:0;transform:translate(-420px,240px) rotate(-30deg)}100%{opacity:0}}
+#castle{position:fixed;bottom:120px;left:0;right:0;z-index:0;opacity:.55;pointer-events:none}
+#castle svg{width:100%;height:auto;max-height:230px;display:block}
+#app{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:14px 14px 170px}
+.title{text-align:center;margin:8px 0 2px}
+.title h1{margin:0;font-size:34px;font-weight:900;background:linear-gradient(180deg,#fff7c2,#ffd24d 50%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7a3b00) drop-shadow(0 0 14px rgba(255,210,77,.6));animation:float 3s ease-in-out infinite}
+.title small{display:block;font-size:17px;color:#ffe9a8;margin-top:4px}
+@keyframes float{50%{transform:translateY(-6px)}}
+.mascot{width:130px;height:130px;margin:0 auto;display:block;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.mascot.sm{width:84px;height:84px}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.mascot.happy{animation:jump .8s}
+@keyframes jump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-34px) scale(1.18) rotate(-10deg)}60%{transform:translateY(0) scale(.92)}80%{transform:translateY(-12px) rotate(8deg)}100%{transform:none}}
+.mascot.sad{animation:sadm 1s}
+@keyframes sadm{0%{transform:scale(1)}20%{transform:scale(.85) rotate(-12deg)}40%{transform:scale(.85) rotate(12deg)}60%{transform:scale(.85) rotate(-8deg)}100%{transform:scale(.92) translateY(6px)}}
+.mouth-h,.mouth-s,.tear{display:none}.mouth-i{display:block}
+.happy .mouth-i,.sad .mouth-i{display:none}.happy .mouth-h{display:block}.sad .mouth-s,.sad .tear{display:block}
+.card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:2px solid rgba(255,214,102,.7);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 0 0 3px rgba(122,59,0,.35),0 10px 30px rgba(0,0,0,.35),inset 0 0 30px rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+input{width:100%;font-size:22px;padding:13px;border-radius:16px;border:3px solid #ffd24d;text-align:center;font-family:inherit;background:#fffdf3;color:#3b1d78;outline:none;-webkit-user-select:text;user-select:text}
+input.err{animation:shake .4s;border-color:#ff4d6d}
+.lead{text-align:center;font-size:19px;margin-bottom:8px;color:#ffe9a8}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:18px;padding:15px;font-size:21px;font-weight:800;font-family:inherit;color:#4a2500;background:linear-gradient(180deg,#fff0a6,#ffc83d 55%,#f29900);margin:12px 0;box-shadow:0 5px 0 #a05a00,0 10px 18px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.7);cursor:pointer;position:relative;overflow:hidden}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a05a00}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:glint 3.2s infinite}
+@keyframes glint{0%,60%{left:-60%}100%{left:130%}}
+.btn.teal{color:#fff;background:linear-gradient(180deg,#7ff0e0,#1fc2ae 55%,#0f8f80);box-shadow:0 5px 0 #0a5c52,0 10px 18px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.5)}
+.lesson{justify-content:space-between;text-align:right;color:#3b1d78;background:linear-gradient(180deg,#fff,#efe6ff);box-shadow:0 5px 0 #a58bd6,0 10px 18px rgba(0,0,0,.3)}
+.lesson small{display:block;font-weight:600;font-size:15px;color:#7b5cc0}
+.lesson .go{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#ffd24d,#f29900);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 3px 0 #a05a00;color:#4a2500}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{background:rgba(0,0,0,.35);border:2px solid #ffd24d;border-radius:30px;padding:6px 12px;font-weight:800;font-size:17px;min-width:78px;text-align:center}
+.ring{position:relative;width:70px;height:70px;flex:none}
+.ring svg{width:70px;height:70px;transform:rotate(-90deg)}
+.ring .bg{stroke:rgba(255,255,255,.25)}
+.ring .fg{stroke:#3fe3c8;transition:stroke-dashoffset 1s linear,stroke .3s}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.ring.low{animation:pulse .5s infinite alternate}.ring.low .fg{stroke:#ff4d6d}.ring.low b{color:#ffd1d9}
+@keyframes pulse{to{transform:scale(1.15)}}
+.prog{height:10px;background:rgba(0,0,0,.35);border-radius:10px;overflow:hidden;margin:10px 0;border:1px solid rgba(255,214,102,.5)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#ffd24d,#ff8ad1);border-radius:10px;transition:width .4s}
+.q{font-size:23px;line-height:1.75;font-weight:800;min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;text-shadow:0 2px 3px rgba(0,0,0,.35)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:linear-gradient(180deg,#fff,#f0e8ff);color:#33176e;border:0;border-radius:18px;padding:12px 14px;margin:10px 0;font-size:20px;font-family:inherit;font-weight:700;box-shadow:0 5px 0 #9b82cf,0 8px 14px rgba(0,0,0,.25);cursor:pointer;transform-origin:center;animation:in .45s backwards}
+.opt:nth-child(2){animation-delay:.07s}.opt:nth-child(3){animation-delay:.14s}.opt:nth-child(4){animation-delay:.21s}
+@keyframes in{from{opacity:0;transform:translateX(40px) scale(.9)}}
+.opt .l{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#ffd24d,#f29900);color:#4a2500;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 2px 0 #a05a00}
+.opt:active{transform:translateY(4px)}
+.opt:disabled{cursor:default;opacity:.55;transform:none}
+.opt.right{opacity:1;background:linear-gradient(180deg,#8bffb0,#25c75f);color:#033d18;box-shadow:0 5px 0 #138a3c,0 0 28px #5dff93;animation:pop .6s}
+.opt.right .l{background:#fff;color:#16a34a;box-shadow:none}
+.opt.wrong{opacity:1;background:linear-gradient(180deg,#ff8da1,#e11d48);color:#fff;box-shadow:0 5px 0 #8f0f2a,0 0 24px #ff4d6d;animation:shake .55s}
+.opt.wrong .l{background:#fff;color:#e11d48;box-shadow:none}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.1) rotate(-1.5deg)}65%{transform:scale(.98)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-16px)}35%{transform:translateX(14px)}55%{transform:translateX(-10px)}75%{transform:translateX(8px)}}
+.shakebody #app{animation:shake .5s}
+.explain{margin:10px 0 0;padding:12px 14px;border-radius:16px;font-size:18px;line-height:1.7;background:rgba(0,0,0,.35);border:2px dashed rgba(255,214,102,.8);animation:in .4s}
+.explain.g{border-color:#5dff93}.explain.r{border-color:#ff7b92}
+.flash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:50}
+.flash.g{background:radial-gradient(circle,rgba(93,255,147,.5),transparent 70%);animation:fl .8s}
+.flash.r{background:radial-gradient(circle,transparent 30%,rgba(225,29,72,.75));animation:fl .9s}
+@keyframes fl{0%{opacity:1}100%{opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+.banner{position:fixed;left:50%;top:30%;z-index:70;pointer-events:none;opacity:0;white-space:nowrap;font-size:42px;font-weight:900;padding:8px 34px;border-radius:16px;transform:translate(-50%,0)}
+.banner.g{color:#4a2500;background:linear-gradient(180deg,#fff0a6,#ffc83d,#f29900);box-shadow:0 6px 0 #a05a00,0 0 40px #ffd24d}
+.banner.r{color:#fff;background:linear-gradient(180deg,#ff8da1,#e11d48);box-shadow:0 6px 0 #8f0f2a,0 0 40px #ff4d6d}
+.banner.show{animation:ban 1.2s}
+@keyframes ban{0%{opacity:0;transform:translate(-50%,40px) scale(.2) rotate(-10deg)}20%{opacity:1;transform:translate(-50%,0) scale(1.25) rotate(4deg)}35%{transform:translate(-50%,0) scale(1) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px) scale(1)}}
+.plus{position:fixed;z-index:70;font-size:30px;font-weight:900;color:#ffe066;text-shadow:0 2px 0 #7a3b00,0 0 12px #ffd24d;pointer-events:none;animation:up 1.1s forwards}
+@keyframes up{to{transform:translateY(-120px) scale(1.4);opacity:0}}
+.stars3{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.stars3 svg{width:84px;height:84px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));animation:starin .7s backwards}
+.stars3 svg:nth-child(2){animation-delay:.35s;margin-top:-18px}.stars3 svg:nth-child(3){animation-delay:.7s}
+@keyframes starin{0%{transform:scale(0) rotate(-180deg);opacity:0}70%{transform:scale(1.35) rotate(15deg)}100%{transform:scale(1)}}
+.score{font-size:60px;font-weight:900;text-align:center;color:#ffe066;text-shadow:0 4px 0 #7a3b00,0 0 24px #ffd24d}
+.res{text-align:center;font-size:20px;line-height:1.9}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:90;background:linear-gradient(180deg,#1a0d52,#0d0630);padding:7px 10px calc(7px + env(safe-area-inset-bottom));text-align:center;border-top:3px solid #ffd24d;box-shadow:0 -6px 20px rgba(0,0,0,.45)}
+footer .stu{font-size:16px;color:#cfc4ff;line-height:1.3}footer .stu b{color:#fff;font-size:19px}
+footer .tch{font-size:23px;font-weight:900;color:#ffd24d;line-height:1.35;text-shadow:0 2px 0 #7a3b00}
+footer .tch span{display:inline-block;direction:ltr;letter-spacing:1px}
+footer .dua{text-wrap:balance;font-size:14px;line-height:1.5;color:#ffe9a8;margin-top:2px}
+</style></head><body>
+<div id="sky"></div>
+<div id="castle"><svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMax meet"><g fill="#1a0b4d"><rect x="0" y="125" width="400" height="15"/><rect x="150" y="70" width="100" height="60"/><rect x="170" y="30" width="60" height="45"/><polygon points="168,32 200,-6 232,32"/><rect x="100" y="60" width="28" height="70"/><polygon points="96,62 114,22 132,62"/><rect x="272" y="60" width="28" height="70"/><polygon points="268,62 286,22 304,62"/><rect x="40" y="88" width="22" height="42"/><polygon points="36,90 51,60 66,90"/><rect x="338" y="88" width="22" height="42"/><polygon points="334,90 349,60 364,90"/><rect x="132" y="90" width="20" height="40"/><rect x="248" y="90" width="20" height="40"/></g><g fill="#ffd24d"><rect x="193" y="40" width="14" height="22" rx="7"/><rect x="190" y="95" width="20" height="35" rx="10"/><rect x="110" y="80" width="8" height="14" rx="4"/><rect x="282" y="80" width="8" height="14" rx="4"/><path d="M200 -6V-22l14 5-14 5" fill="#ff5d8f"/></g></svg></div>
+<canvas id="fx"></canvas><div class="flash" id="flash"></div><div class="banner" id="banner"></div>
+<div id="app"></div>
+<footer><div class="stu">الطالب: <b id="fname">-</b></div><div class="tch">أ/ أحمد علي &nbsp; <span>01023969541</span></div><div class="dua">(&nbsp;اللهم اجعلنا خيراً مما يقولون و أحسن مما يظنون و اغفر لنا ما لا&nbsp;يعلمون&nbsp;)</div></footer>
+<script>
+window.HOMELINK=1;var DATA={"lessons": [{"title": "امتحان شامل على المنهج كله (١٥)", "questions": [{"q": "لماذا تعد السافانا حديقة حيوان طبيعية؟", "options": ["تقام بها المزارع السمكية", "تعيش بها حيوانات برية متعددة", "تحيط بها الأسوار", "تربى بها الأغنام فقط"], "answer": 1, "explain": "لأن يعيش بها الأسود والنمور والزراف والأفيال."}, {"q": "أي مسطحات مائية تعد مصايد سمكية؟", "options": ["الصحاري والكثبان الرملية", "الآبار والواحات الجوفية", "البحار والمحيطات والأنهار", "الجبال والهضاب الشاهقة"], "answer": 2, "explain": "لأن المصايد تتمثل في المحيطات والبحار والأنهار والبحيرات."}, {"q": "سائح زار محمية علبة ليشاهد الطبيعة، فأي نوع سياحة مارس؟", "options": ["السياحة البيئية", "السياحة العلاجية", "السياحة الدينية", "سياحة التسوق"], "answer": 0, "explain": "لأن السياحة البيئية زيارة المحميات الطبيعية مثل علبة في مصر وضانا في الأردن."}, {"q": "أي حل يواجه ندرة المياه العذبة؟", "options": ["الري بالغمر", "قطع الأشجار", "زيادة الاستهلاك المنزلي", "الري بالرش والتنقيط"], "answer": 3, "explain": "لأن من الحلول استخدام أساليب جديدة كالري بالرش والتنقيط."}, {"q": "ما نتيجة جهود تنمية السياحة؟", "options": ["غياب الأمن والأمان", "جذب مزيد من السياح", "غلق الفنادق الكبرى", "قلة الزائرين الأجانب"], "answer": 1, "explain": "لأن تسهم في جذب مزيد من السياح ومعرفة العالم بحضارتنا."}, {"q": "من قتل عمر بن الخطاب؟", "options": ["مسيلمة الكذاب", "عبد الله بن سبأ", "أبو لؤلؤة المجوسي", "عبد الرحمن بن ملجم"], "answer": 2, "explain": "لأن استشهد في صلاة الفجر على يد أبي لؤلؤة المجوسي."}, {"q": "ما أثر موقع مكة المتميز؟", "options": ["صارت مركزًا دينيًا وتجاريًا", "صارت عاصمة سياسية للفرس", "أصبحت أرضًا زراعية خصبة", "صارت ميناءً بحريًا كبيرًا"], "answer": 0, "explain": "لأن جعلها موقعها مركزًا دينيًا وتجاريًا بارزًا."}, {"q": "ما أثر السياحة في المدن والبنية؟", "options": ["تضعف البنية التحتية", "تشجع على تطوير المدن", "تغلق الفنادق", "تقلل المطارات"], "answer": 1, "explain": "لأن تشجع على تطوير المدن والبنية التحتية."}, {"q": "أي إقليم يقع جنوب الوطن العربي ويتميز بصيف حار ممطر؟", "options": ["الإقليم الصحراوي", "الإقليم المعتدل", "إقليم البحر المتوسط", "الإقليم المداري"], "answer": 3, "explain": "لأن الإقليم المداري صيفه حار ممطر وشتاؤه معتدل جاف."}, {"q": "أي دولة تشرف على مضيق جبل طارق من جهة الجنوب؟", "options": ["الجمهورية التونسية", "المملكة المغربية", "دولة الجزائر", "دولة موريتانيا"], "answer": 1, "explain": "لأن تشرف المغرب على المضيق من الجنوب."}, {"q": "ما سبب تكون الجبال الالتوائية؟", "options": ["حركات انكسارية في القشرة الأرضية", "إرساب الأنهار للطمي", "تعرية الرياح للصخور", "حركات التوائية في القشرة الأرضية"], "answer": 3, "explain": "لأن تكونت نتيجة حركات التوائية في القشرة."}, {"q": "أي ممرين يصل كل منهما بحرين؟", "options": ["هرمز وجبل طارق", "هرمز وقناة السويس", "جبل طارق وباب المندب", "باب المندب وقناة السويس"], "answer": 3, "explain": "لأن باب المندب يصل الأحمر بخليج عدن، والسويس تصل المتوسط بالأحمر، بينما هرمز وجبل طارق يصلان بحرًا بمحيط أو خليجًا."}, {"q": "لماذا تلزم وسائل النقل للزراعة؟", "options": ["لحفر الآبار الجديدة بالواحات", "لتربية الماشية والدواجن", "لنقل المحاصيل قبل أن تتلف", "لتنقية مياه الري والصرف"], "answer": 2, "explain": "لأن تساعد على نقل المحاصيل من المزارع إلى الأسواق قبل أن تتلف."}, {"q": "لماذا نشأ النبي يتيمًا؟", "options": ["توفي والده قبل ولادته", "غاب والده في التجارة", "توفي والده في غزوة بدر", "مات والده في الحبشة"], "answer": 0, "explain": "لأن لأن والده عبد الله توفي قبل ولادته."}, {"q": "إلى أي اتجاه تمتد هضبة إفريقيا الشمالية من ساحل المتوسط؟", "options": ["جنوبًا حتى وسط إفريقيا", "غربًا حتى أمريكا", "شرقًا حتى الهند", "شمالًا حتى أوروبا"], "answer": 0, "explain": "لأن تمتد من ساحل المتوسط شمالًا إلى وسط إفريقيا جنوبًا."}, {"q": "أي عامل لا يجمع الدول العربية بحسب الكتاب؟", "options": ["التاريخ المشترك", "اللغة الواحدة", "وحدة العملة النقدية", "العادات والتقاليد"], "answer": 2, "explain": "لأن الكتاب يذكر اللغة والعادات والتاريخ المشترك فقط."}, {"q": "ما مساحة الوطن العربي تقريبًا؟", "options": ["٣٠ مليون كم ٢", "٣ ملايين كم ٢", "١٣ مليون كم ٢", "٢٢ مليون كم ٢"], "answer": 2, "explain": "لأن تبلغ مساحته نحو ١٣ مليون كيلومتر مربع."}, {"q": "أي حد طبيعي يقع إلى جانب البحر المتوسط في شمال الوطن العربي؟", "options": ["جبال كردستان", "جبال زاجروس", "جبال طوروس", "جبال أطلس"], "answer": 2, "explain": "لأن يذكر الكتاب أن حدود الشمال هي البحر المتوسط وجبال طوروس، أما زاجروس وكردستان فمن حدود الشرق."}, {"q": "أي شجرتين تنتميان إلى الغابات المعتدلة؟", "options": ["الصبار والشوك", "السنط والنخيل", "القمح والقطن", "الزيتون والأرز"], "answer": 3, "explain": "لأن أهم أشجار الغابات المعتدلة الزيتون والأرز."}, {"q": "لماذا حمت الجبال مكة طبيعيًا؟", "options": ["قربها من البحر الأحمر", "وجود الأنهار حولها", "كثرة الغابات بها", "تحيط بواديها جبال عالية"], "answer": 3, "explain": "لأن تقع في واد تحيط به الجبال العالية فوفرت لها حماية."}, {"q": "متى تزدهر حشائش الإستبس بإقليم المتوسط؟", "options": ["في فصل الشتاء", "في فصل الصيف", "في فصل الخريف فقط", "طوال العام"], "answer": 0, "explain": "لأن حشائش الإستبس تزدهر شتاءً وتجف صيفًا."}, {"q": "أي صخر يستخدم في الأسمدة والطوب الحراري؟", "options": ["معدن المنجنيز", "معدن الحديد", "صخر الكبريت", "صخر الفوسفات"], "answer": 3, "explain": "لأن الفوسفات يستخدم في الأسمدة الزراعية والطوب الحراري."}, {"q": "أي سياحة تتصل بالأسواق الشعبية في المغرب؟", "options": ["السياحة الدينية", "سياحة المؤتمرات", "سياحة التسوق", "السياحة العلاجية"], "answer": 2, "explain": "لأن سياحة التسوق شراء الهدايا من الأسواق الشعبية بالمغرب."}, {"q": "أي ثلاثة عوامل تؤثر في مناخ الوطن العربي؟", "options": ["الموقع الفلكي والمسطحات ومظاهر السطح", "الحدود والمساحة وعدد الدول العربية", "الأنهار والجبال والمعادن", "اللغة والتاريخ والعادات"], "answer": 0, "explain": "لأن العوامل: الموقع الفلكي، والقرب من المسطحات المائية، ومظاهر السطح."}, {"q": "ما المقصود بالتغيرات المناخية؟", "options": ["زيادة المساحات الخضراء", "ثبات الحرارة وانتظام المطر", "انخفاض الحرارة وزيادة الجليد", "ارتفاع الحرارة وتغير المطر"], "answer": 3, "explain": "لأن هي ارتفاع في الحرارة وتغير في المطر عن المعتاد."}, {"q": "ماذا ترتب على امتلاك العرب مقومات الزراعة منذ القدم؟", "options": ["غياب النشاط التجاري", "استقرار بشري وحضارات مزدهرة", "هجرة السكان للغابات", "انقطاع الحضارات القديمة"], "answer": 1, "explain": "لأن جعله موطنًا للاستقرار البشري ومهدًا لقيام حضارات مزدهرة."}, {"q": "لماذا سلك النبي وصاحبه طريقًا غير مألوف؟", "options": ["لأن فيه ماء كثيرًا", "حتى لا يكتشف أمرهما", "لأنه أقصر طريق", "لأن فيه أصدقاء"], "answer": 1, "explain": "لأن سلكا طريقًا غير مألوف حتى لا يكتشف أمرهما."}, {"q": "أي معدن يستخدم في الأجهزة الإلكترونية والأسلاك؟", "options": ["معدن الذهب", "معدن الحديد", "معدن النحاس", "صخر الكبريت"], "answer": 2, "explain": "لأن النحاس يستخدم في الأجهزة الإلكترونية والأسلاك الكهربائية."}, {"q": "ما تاريخ سقوط الدولة العباسية؟", "options": ["سنة ٦٥٦ هـ", "سنة ١٣٢ هـ", "سنة ٤١ هـ", "سنة ٢١٨ هـ"], "answer": 0, "explain": "لأن سقطت على يد المغول سنة ٦٥٦ هـ."}, {"q": "أي سياحة تعني الاستمتاع بالشواطئ والطبيعة؟", "options": ["السياحة العلاجية", "السياحة الترفيهية", "سياحة المؤتمرات", "السياحة الدينية"], "answer": 1, "explain": "لأن الترفيهية هي الاستمتاع بالشواطئ والطبيعة مثل شرم الشيخ والغردقة."}, {"q": "بماذا شجع المأمون العلماء؟", "options": ["بناء الأساطيل الحربية", "ترجمة كتب الحضارات الأخرى", "سك العملات الإسلامية", "فتح الأندلس والسند"], "answer": 1, "explain": "لأن شجع على ترجمة الكتب من الحضارات الأخرى."}, {"q": "ما الذي خافت عليه قريش بعد جهر النبي بالدعوة؟", "options": ["أصنامها وأموالها في الطائف", "أراضيها وبيوتها في يثرب", "مكانتها ونفوذها بين القبائل", "تجارتها مع الحبشة والشام"], "answer": 2, "explain": "لأن رفضت قريش الدعوة خوفًا على مكانتها ونفوذها."}, {"q": "ما الذي عرضته قريش على النبي في التفاوض؟", "options": ["الجيش والسلاح والخيول", "الأرض والمراعي الخصبة", "الزواج والتجارة الرابحة", "المال والزعامة والسلطة"], "answer": 3, "explain": "لأن حاولت إغراءه بالمال والزعامة والسلطة فرفض."}, {"q": "لماذا يناسب الجاموس البيئة المصرية؟", "options": ["قمم الجبال العالية الباردة", "الأراضي الخصبة على ضفاف النيل", "الأراضي الجافة بالصحراء الكبرى", "الكثبان الرملية المتحركة"], "answer": 1, "explain": "لأن بسبب البيئة الزراعية الخصبة على ضفاف النيل."}, {"q": "أي جهد تبذله الحكومات لتنمية السياحة؟", "options": ["إغلاق الأماكن الأثرية", "تقليل الأمن", "تدريب العاملين في السياحة", "منع المهرجانات"], "answer": 2, "explain": "لأن من الجهود تدريب العاملين وتنظيم المهرجانات وتطوير الأماكن السياحية."}, {"q": "أي حرفة كانت الأكثر انتشارًا في شبه الجزيرة العربية؟", "options": ["الزراعة بالأنهار", "صيد الأسماك", "صناعة السيوف", "رعي الأغنام"], "answer": 3, "explain": "لأن الرعي أكثر الحرف انتشارًا لأن الصحراء منتشرة."}, {"q": "أي عوامل باطنية شكلت جبال الوطن العربي وهضابه؟", "options": ["الصقيع والثلوج", "الانكسارات والبراكين", "الأمطار والسيول فقط", "الرياح والمياه الجارية"], "answer": 1, "explain": "لأن العوامل الباطنية هي الالتواءات والانكسارات والبراكين."}, {"q": "أي فائدتين تقدمهما الأودية الجافة؟", "options": ["صناعة الأسمدة والبلاستيك", "طرق مواصلات ومياه جوفية", "زراعة القطن وصيد الأسماك", "سياحة الشواطئ وتربية الإبل"], "answer": 1, "explain": "لأن تستخدم كطرق مواصلات ولاستخراج المياه الجوفية."}, {"q": "أي إجراء اتخذته قريش ضد المسلمين؟", "options": ["عقد الأحلاف", "تقديم الأموال", "إرسال الوفود", "الحصار والمقاطعة"], "answer": 3, "explain": "لأن حاصرت المسلمين وقاطعتهم فلا بيع ولا شراء."}, {"q": "أي دولة وردت ضمن أولى الدول المنتجة للغاز الطبيعي وطاقة الرياح والطاقة المائية معًا؟", "options": ["دولة مصر", "دولة قطر", "دولة المغرب", "دولة السودان"], "answer": 0, "explain": "لأن مصر ضمن الغاز والرياح والمائية، أما قطر فللغاز فقط، والسودان للمائية فقط، والمغرب للرياح فقط."}, {"q": "أي استخدام للغاز الطبيعي ورد في الكتاب؟", "options": ["الطهي وتوليد الكهرباء", "صناعة الأدوية والكيماويات", "صهر الحديد والصلب", "صناعة الأسمدة الزراعية"], "answer": 0, "explain": "لأن يستخدم الغاز في الطهي وتوليد الكهرباء وتشغيل المصانع."}, {"q": "ماذا فعل علي لتحقيق العدل كما في المعلومة الإثرائية؟", "options": ["أنشأ ديوان الجند والخراج", "سك العملة الإسلامية", "خصص يومًا لمظالم الناس", "جمع القرآن في مصحف"], "answer": 2, "explain": "لأن خصص يومًا للنظر في مظالم الناس."}, {"q": "ماذا أرست خطبة الوداع؟", "options": ["مبادئ الدين ومعاملة النساء", "نظام الدواوين والجند", "قواعد الحرب وتقسيم الغنائم", "أسس التقويم الهجري والدواوين"], "answer": 0, "explain": "لأن أرسى فيها النبي مبادئ الدين والحياة وحسن معاملة النساء."}, {"q": "أي صفة تعلمناها من سيرة عمر في الدرس؟", "options": ["الجمع بين المناصب", "العدل أساس القوة", "التفاخر بالنسب", "حب الغنائم"], "answer": 1, "explain": "لأن القيمة أن العدل أساس القوة والاحترام يكون بالحق لا بالتمييز."}, {"q": "ما أثر الإفراط في الرعي؟", "options": ["زيادة المراعي الطبيعية", "تحسين خصوبة التربة", "تقليل أسعار الأعلاف", "الإضرار بالمراعي الطبيعية"], "answer": 3, "explain": "لأن الإفراط في الرعي يضر بالمراعي الطبيعية."}, {"q": "أي مسجد بناه عبد الملك في فلسطين؟", "options": ["المسجد النبوي", "قبة الصخرة", "المسجد الأموي", "مسجد قباء"], "answer": 1, "explain": "لأن شيد عبد الملك مسجد قبة الصخرة."}, {"q": "ما الاسم الكامل لأبي بكر الصديق في الكتاب؟", "options": ["عبد الله بن أبي قحافة", "عامر بن الجراح", "أبو بكر بن خويلد", "عبد الله بن عبد المطلب"], "answer": 0, "explain": "لأن الكتاب يسميه عبد الله بن أبي قحافة."}, {"q": "في أي سنة هجرية كانت غزوة الخندق؟", "options": ["السنة الخامسة", "السنة الثانية", "السنة الثالثة", "السنة السادسة"], "answer": 0, "explain": "لأن غزوة الخندق كانت سنة ٥ هـ."}, {"q": "أين توجد المياه الجوفية في الوطن العربي؟", "options": ["في الغابات المدارية", "في السهول الساحلية", "في قمم الجبال", "في الواحات"], "answer": 3, "explain": "لأن توجد المياه الجوفية في الواحات مثل سيوة وعين صالح."}, {"q": "أي ديانات سماوية ظهرت في الوطن العربي؟", "options": ["الإسلام والبوذية والمسيحية", "المجوسية والمسيحية واليهودية", "اليهودية والمسيحية والإسلام", "البوذية والهندوسية والإسلام"], "answer": 2, "explain": "لأن الوطن العربي مهد الديانات السماوية الثلاث."}]}]},SECONDS=60;
+var $=function(i){return document.getElementById(i)},app=$('app');
+var S={name:'',lesson:null,qs:[],i:0,score:0,streak:0,best:0,right:0,t:0,timer:null,locked:false};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var AR='٠١٢٣٤٥٦٧٨٩';function an(n){return String(n).replace(/\d/g,function(d){return AR[d]})}
+/* sky */
+(function(){var s=$('sky'),h='';for(var i=0;i<70;i++){var z=1+Math.random()*3;h+='<div class="st" style="left:'+Math.random()*100+'%;top:'+Math.random()*75+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+Math.random()*3+'s"></div>'}
+h+='<div class="shoot" style="left:85%;top:8%"></div><div class="shoot" style="left:95%;top:25%;animation-delay:3.5s"></div>';s.innerHTML=h})();
+/* sound */
+var AC=null;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(f,d,ty,t0,v,sl){var c=ac();if(!c)return;try{var o=c.createOscillator(),g=c.createGain(),s=c.currentTime+(t0||0);o.type=ty||'sine';o.frequency.setValueAtTime(f,s);if(sl)o.frequency.exponentialRampToValueAtTime(sl,s+d);g.gain.setValueAtTime(v||.25,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d)}catch(e){}}
+function sndRight(){[523,659,784,1047,1319,1568].forEach(function(f,i){tone(f,.32,'triangle',i*.07,.28);tone(f*2,.2,'sine',i*.07,.08)});}
+function sndWrong(){tone(300,.45,'sawtooth',0,.28,90);tone(180,.5,'square',.25,.18,60)}
+function sndTick(){tone(1000,.05,'square',0,.06)}
+function sndWin(){[523,659,784,1047,784,1047,1319,1568,2093].forEach(function(f,i){tone(f,.35,'triangle',i*.13,.3)})}
+function sndClick(){tone(660,.08,'triangle',0,.15)}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+/* particles */
+var cv=$('fx'),cx=cv.getContext('2d'),P=[],raf=0;
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function star(x,y,r,rot){cx.beginPath();for(var i=0;i<10;i++){var a=rot+i*Math.PI/5,R=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R)}cx.closePath();cx.fill()}
+function burst(kind,x,y){x=x||innerWidth/2;y=y||innerHeight*.4;var cols=['#ffd24d','#ff8ad1','#3fe3c8','#8ab4ff','#fff','#ff9f1c'];
+ if(kind==='good'){for(var i=0;i<150;i++){var a=Math.random()*6.28,v=4+Math.random()*13;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,g:.38,s:5+Math.random()*9,c:cols[i%6],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:80+Math.random()*50,t:i%3})}
+  for(i=0;i<30;i++)P.push({x:Math.random()*innerWidth,y:-10,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.03,s:9+Math.random()*9,c:'#ffe066',r:0,vr:.1,l:140,t:2})}
+ else{for(var i=0;i<70;i++)P.push({x:Math.random()*innerWidth,y:-30-Math.random()*250,vx:(Math.random()-.5),vy:5+Math.random()*5,g:.2,s:9+Math.random()*9,c:i%2?'#7aa8ff':'#b9d0ff',r:0,vr:0,l:75+Math.random()*30,t:3})}
+ if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(function(p){return p.l>0});
+ P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;p.l--;cx.save();cx.globalAlpha=Math.min(1,p.l/25);cx.fillStyle=p.c;
+  if(p.t===2||p.t===1)star(p.x,p.y,p.s,p.r);else if(p.t===3){cx.beginPath();cx.moveTo(p.x,p.y-p.s);cx.quadraticCurveTo(p.x+p.s*.7,p.y+p.s*.2,p.x,p.y+p.s*.8);cx.quadraticCurveTo(p.x-p.s*.7,p.y+p.s*.2,p.x,p.y-p.s);cx.fill()}
+  else{cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6)}cx.restore()});
+ raf=P.length?requestAnimationFrame(loop):0}
+function flash(c){var f=$('flash');f.className='flash';void f.offsetWidth;f.className='flash '+c}
+function banner(t,c){var b=$('banner');b.textContent=t;b.className='banner';void b.offsetWidth;b.className='banner show '+c}
+function plus(t,x,y){var d=document.createElement('div');d.className='plus';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},1200)}
+/* mascot: original star character */
+function mascot(cls){return '<svg class="mascot '+(cls||'')+'" id="mas" viewBox="0 0 120 120"><defs><radialGradient id="mg" cx="40%" cy="30%"><stop offset="0" stop-color="#fff7b0"/><stop offset=".6" stop-color="#ffd24d"/><stop offset="1" stop-color="#f08a00"/></radialGradient></defs><path d="M60 6l15 34 37 4-28 25 9 36-33-19-33 19 9-36L8 44l37-4z" fill="url(#mg)" stroke="#b86500" stroke-width="3" stroke-linejoin="round"/><ellipse cx="46" cy="58" rx="6" ry="8" fill="#3b1d78"/><ellipse cx="74" cy="58" rx="6" ry="8" fill="#3b1d78"/><circle cx="48" cy="55" r="2.4" fill="#fff"/><circle cx="76" cy="55" r="2.4" fill="#fff"/><ellipse cx="36" cy="70" rx="7" ry="4.5" fill="#ff8aa8" opacity=".7"/><ellipse cx="84" cy="70" rx="7" ry="4.5" fill="#ff8aa8" opacity=".7"/><path class="mouth-i" d="M50 72q10 8 20 0" fill="none" stroke="#3b1d78" stroke-width="3.5" stroke-linecap="round"/><path class="mouth-h" d="M46 70q14 20 28 0z" fill="#7a1230" stroke="#3b1d78" stroke-width="3" stroke-linejoin="round"/><path class="mouth-s" d="M50 80q10-9 20 0" fill="none" stroke="#3b1d78" stroke-width="3.5" stroke-linecap="round"/><path class="tear" d="M40 68q-5 10 0 13q5-3 0-13z" fill="#6ec1ff"/></svg>'}
+function setMas(c){var m=$('mas');if(!m)return;m.setAttribute('class','mascot sm '+c)}
+function starSvg(on){return '<svg viewBox="0 0 120 120"><path d="M60 6l15 34 37 4-28 25 9 36-33-19-33 19 9-36L8 44l37-4z" fill="'+(on?'#ffd24d':'#3a2a73')+'" stroke="'+(on?'#b86500':'#6b57b0')+'" stroke-width="4" stroke-linejoin="round"/></svg>'}
+/* screens */
+function home(){clearInterval(S.timer);var nm=store('quiz_name')||S.name||'';S.name=nm;
+ app.innerHTML='<div class="title"><h1>مسابقة الدراسات</h1><small>الصف السادس الابتدائي</small></div>'+mascot()+'<div class="card"><div class="lead">اكتب اسمك يا بطل</div><input id="nm" maxlength="40" placeholder="اسم الطالب" value="'+esc(nm)+'" autocomplete="off"></div><div class="lead" style="margin-top:14px">اختر الدرس وابدأ المغامرة</div><div id="ls"></div>';
+ $('fname').textContent=nm||'-';
+ $('nm').oninput=function(){S.name=this.value.trim();store('quiz_name',S.name);$('fname').textContent=S.name||'-'};
+ var h='';DATA.lessons.forEach(function(L,i){h+='<button class="btn lesson" data-i="'+i+'"><span>'+esc(L.title)+'<small>'+an(L.questions.length)+' سؤال</small></span><span class="go">▶</span></button>'});
+ if(window.HOMELINK)h+='<a class="btn" href="./" style="display:block;text-align:center;text-decoration:none;margin-top:10px">كل الدروس والامتحانات ◀</a>';
+ $('ls').innerHTML=h;
+ [].forEach.call(document.querySelectorAll('.lesson'),function(b){b.onclick=function(){
+  if(!S.name){var n=$('nm');n.className='err';n.focus();setTimeout(function(){n.className=''},500);return}
+  ac();sndClick();start(+b.getAttribute('data-i'))}})}
+function start(i){S.lesson=DATA.lessons[i];S.qs=shuffle(S.lesson.questions);S.i=0;S.score=0;S.streak=0;S.best=0;S.right=0;show()}
+var CIRC=2*Math.PI*29;
+function show(){clearInterval(S.timer);S.locked=false;window.scrollTo(0,0);
+ var q=S.qs[S.i],ops=shuffle(q.options.map(function(t,k){return{t:t,k:k}})),L='أبجد';
+ var h='<div class="hud"><div class="pill"><svg viewBox="0 0 120 120" width="18" height="18" style="vertical-align:-3px"><path d="M60 6l15 34 37 4-28 25 9 36-33-19-33 19 9-36L8 44l37-4z" fill="#ffd24d"/></svg> '+an(S.score)+'</div><div class="ring" id="rg"><svg viewBox="0 0 70 70"><circle class="bg" cx="35" cy="35" r="29" fill="rgba(0,0,0,.35)" stroke-width="7"/><circle class="fg" id="fg" cx="35" cy="35" r="29" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+CIRC+'" stroke-dashoffset="0"/></svg><b id="tm">'+an(SECONDS)+'</b></div><div class="pill">'+'<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="#ff7a1a"/></svg> '+an(S.streak)+'</div></div>'
+ +'<div class="prog"><i style="width:'+(S.i/S.qs.length*100)+'%"></i></div><div style="display:flex;align-items:center;gap:10px"><div style="flex:none">'+mascot('sm').replace('mascot sm','mascot sm')+'</div><div class="pill" style="flex:1;border-radius:14px">سؤال '+an(S.i+1)+' من '+an(S.qs.length)+'</div></div>'
+ +'<div class="card q">'+esc(q.q)+'</div><div id="os">';
+ ops.forEach(function(o,n){h+='<button class="opt" data-k="'+o.k+'"><span class="l">'+L[n]+'</span><span>'+esc(o.t)+'</span></button>'});
+ h+='</div><div id="ex"></div><div id="nx"></div>';app.innerHTML=h;
+ [].forEach.call(document.querySelectorAll('.opt'),function(b){b.onclick=function(e){answer(+b.getAttribute('data-k'),e)}});
+ S.t=SECONDS;S.timer=setInterval(function(){S.t--;var fg=$('fg');if(!fg)return;$('tm').textContent=an(Math.max(S.t,0));fg.style.strokeDashoffset=CIRC*(1-S.t/SECONDS);
+  if(S.t<=Math.min(5,SECONDS*.3)){$('rg').className='ring low';if(S.t>0)sndTick()}
+  if(S.t<=0){clearInterval(S.timer);answer(-1)}},1000)}
+function answer(k,e){if(S.locked)return;S.locked=true;clearInterval(S.timer);
+ var q=S.qs[S.i],ok=(k===q.answer),left=Math.max(S.t,0);
+ [].forEach.call(document.querySelectorAll('.opt'),function(b){b.disabled=true;var bk=+b.getAttribute('data-k');if(bk===q.answer)b.className='opt right';else if(bk===k)b.className='opt wrong'});
+ var ex='';
+ if(ok){var pts=10+Math.round(left/SECONDS*5)+(S.streak>=2?S.streak:0);S.score+=pts;S.right++;S.streak++;if(S.streak>S.best)S.best=S.streak;
+  sndRight();buzz([50,30,50,30,90]);flash('g');var r=document.querySelector('.opt.right').getBoundingClientRect();burst('good',r.left+r.width/2,r.top);setMas('happy');
+  var w=['برافو!','ممتاز!','عبقري!','رائع!','أحسنت!'];banner(S.streak>=3?an(S.streak)+' ورا بعض!':w[Math.floor(Math.random()*w.length)],'g');plus('+'+an(pts),r.left+r.width/2-20,r.top);
+  ex='<div class="explain g">'+esc(q.explain||'')+'</div>'}
+ else{S.streak=0;sndWrong();buzz([250,80,250,80,400]);flash('r');burst('bad');setMas('sad');document.body.classList.add('shakebody');setTimeout(function(){document.body.classList.remove('shakebody')},550);
+  banner(k===-1?'انتهى الوقت!':'غلط! حاول تاني','r');
+  ex='<div class="explain r">الإجابة الصحيحة: <b>'+esc(q.options[q.answer])+'</b><br>'+esc(q.explain||'')+'</div>'}
+ $('ex').innerHTML=ex;
+ var last=S.i>=S.qs.length-1;
+ $('nx').innerHTML='<button class="btn teal" id="nb">'+(last?'شوف النتيجة':'السؤال التالي ◀')+'</button>';
+ $('nb').onclick=function(){sndClick();if(last)finish();else{S.i++;show()}};
+ setTimeout(function(){var nb=$('nb');if(nb&&nb.scrollIntoView)nb.scrollIntoView({behavior:'smooth',block:'center'})},350)}
+function finish(){var n=S.qs.length,p=S.right/n,st=p>=.85?3:p>=.6?2:p>=.3?1:0;
+ var msg=p>=.85?'أسطورة الدراسات!':p>=.6?'شاطر جدا!':p>=.3?'كويس! حاول تاني':'محتاج مذاكرة أكتر';
+ app.innerHTML='<div class="title"><h1>'+msg+'</h1></div><div class="stars3">'+starSvg(st>=1)+starSvg(st>=2)+starSvg(st>=3)+'</div><div class="card res"><div class="score">'+an(S.score)+'</div><div>نقطة</div><div style="font-size:24px;font-weight:800;color:#ffe066">'+esc(S.name)+'</div>إجابات صحيحة: '+an(S.right)+' من '+an(n)+'<br>أطول سلسلة: '+an(S.best)+'<br><small style="color:#ffe9a8">'+esc(S.lesson.title)+'</small></div><button class="btn" id="again">العب تاني</button><button class="btn teal" id="hm">الدروس</button>';
+ $('again').onclick=function(){sndClick();start(DATA.lessons.indexOf(S.lesson))};$('hm').onclick=function(){sndClick();home()};
+ if(p>=.6){sndWin();[0,400,900,1500].forEach(function(t){setTimeout(function(){burst('good',innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.3))},t)})}else sndWrong()}
+home();
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script></body></html>
