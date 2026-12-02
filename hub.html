@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسابقات الدراسات الاجتماعية | أ/ أحمد علي</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+min-height:100vh;color:#fff;text-align:center;padding:32px 16px 24px;
+background:linear-gradient(180deg,#140a4a 0%,#2a1363 35%,#6a2c9b 65%,#d9467f 92%,#ffb36b 100%);
+background-attachment:fixed}
+.star{position:fixed;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s infinite ease-in-out;pointer-events:none}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.85}}
+h1{font-size:clamp(26px,6vw,44px);margin:18px 0 4px;
+background:linear-gradient(180deg,#fff7c2,#ffd24d 50%,#e08a00);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.sub{font-size:clamp(15px,3.4vw,20px);opacity:.95;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:860px;margin:0 auto}
+a.card{display:block;text-decoration:none;color:#3a1a5e;background:linear-gradient(180deg,#ffffff,#ffe9f4);
+border-radius:22px;padding:22px 18px 18px;box-shadow:0 8px 24px rgba(20,10,74,.35);
+border:3px solid #ffd24d;transition:transform .15s ease,box-shadow .15s ease}
+a.card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 14px 30px rgba(20,10,74,.45)}
+.card .badge{font-size:34px;line-height:1;margin-bottom:8px}
+.card h2{font-size:21px;margin-bottom:6px}
+.card p{font-size:14px;color:#7a4a9e}
+footer{margin-top:34px}
+.teacher{font-size:clamp(22px,5.4vw,34px);font-weight:800;
+background:linear-gradient(180deg,#fff7c2,#ffd24d 50%,#e08a00);
+-webkit-background-clip:text;background-clip:text;color:transparent}
+.phone{font-size:clamp(20px,5vw,30px);font-weight:800;direction:ltr;letter-spacing:2px;margin-top:4px}
+.dua{margin-top:14px;font-size:15px;opacity:.95}
+</style>
+</head>
+<body>
+<h1>مسابقات الدراسات الاجتماعية</h1>
+<div class="sub">اختبر نفسك في كل صف &mdash; الأسئلة من بنك أسئلة أ/ أحمد علي</div>
+<div class="grid">
+<a class="card" href="./"><div class="badge">&#127757;</div><h2>الصف الرابع الابتدائي</h2><p>37 اختبارًا &middot; 1860 سؤالًا</p></a>
+<a class="card" href="grade5/"><div class="badge">&#128218;</div><h2>الصف الخامس الابتدائي</h2><p>34 اختبارًا &middot; 1740 سؤالًا</p></a>
+<a class="card" href="grade6/"><div class="badge">&#127942;</div><h2>الصف السادس الابتدائي</h2><p>35 اختبارًا &middot; 1780 سؤالًا</p></a>
+<a class="card" href="prep1/"><div class="badge">&#128300;</div><h2>الصف الأول الإعدادي</h2><p>17 اختبارًا &middot; 1250 سؤالًا</p></a>
+<a class="card" href="prep2/"><div class="badge">&#9878;&#65039;</div><h2>الصف الثاني الإعدادي</h2><p>17 اختبارًا &middot; 1250 سؤالًا</p></a>
+<a class="card" href="prep3/"><div class="badge">&#127984;</div><h2>الصف الثالث الإعدادي</h2><p>18 اختبارًا &middot; 1240 سؤالًا</p></a>
+</div>
+<footer>
+<div class="teacher">أ/ أحمد علي</div>
+<div class="phone">01023969541</div>
+<div class="dua">( اللهم اجعلنا خيراً مما يقولون و أحسن مما يظنون و اغفر لنا ما لا يعلمون )</div>
+</footer>
+<script>
+for(var i=0;i<40;i++){var s=document.createElement('div');s.className='star';
+var z=(Math.random()*3+1.5)+'px';s.style.width=z;s.style.height=z;
+s.style.right=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+s.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(s);}
+</script>
+</body>
+</html>
