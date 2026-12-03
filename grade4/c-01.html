@@ -180,7 +180,7 @@ function mapSvg(m){var M=MAPS[m],h='<svg viewBox="0 0 300 300"><rect width="300"
  return h+'</svg>'}
 function modeIdx(){return S.mi}
 function home(){clearInterval(S.timer);var nm=store('quiz_name')||S.name||'';S.name=nm;
- app.innerHTML='<div class="title"><h1>مسابقة الدراسات</h1><small>الصف الرابع الابتدائي</small></div>'+mascot()+'<div class="card"><div class="lead">اكتب اسمك يا بطل</div><input id="nm" maxlength="40" placeholder="اسم الطالب" value="'+esc(nm)+'" autocomplete="off"></div><div class="lead" style="margin-top:14px">'+esc(DATA.lesson)+'</div><div class="stline">اختر نوع التحدي (١٠ أسئلة في كل نوع)</div><div id="ls"></div>';
+ app.innerHTML='<div class="title"><h1>مسابقة الدراسات</h1><small>الصف الرابع الابتدائي</small></div>'+mascot()+'<div class="card"><div class="lead">اكتب اسمك يا بطل</div><input id="nm" maxlength="40" placeholder="اسم الطالب" value="'+esc(nm)+'" autocomplete="off"></div><div class="lead" style="margin-top:14px">'+esc(DATA.lesson)+'</div><div class="stline">اختر نوع التحدي</div><div id="ls"></div>';
  $('fname').textContent=nm||'-';
  $('nm').oninput=function(){S.name=this.value.trim();store('quiz_name',S.name);$('fname').textContent=S.name||'-'};
  var h='';DATA.modes.forEach(function(m,i){h+='<button class="btn mode" data-i="'+i+'"><span class="no">'+an(i+1)+'</span><span class="tx">'+esc(m.name)+'<small>'+esc(m.desc)+'</small></span><span>▶</span></button>'});
