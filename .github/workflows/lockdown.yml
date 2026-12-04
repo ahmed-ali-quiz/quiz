@@ -1,0 +1,29 @@
+name: lockdown
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: replace pages and remove data
+        run: |
+          cat > /tmp/moved.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تم نقل المسابقات</title>
+          <style>body{font-family:sans-serif;background:#2a1363;color:#fff;text-align:center;padding:40px 16px}a{display:inline-block;margin-top:24px;padding:16px 28px;background:#ffc300;color:#2a1363;border-radius:12px;font-size:22px;font-weight:bold;text-decoration:none}</style></head>
+          <body><h1>تم نقل المسابقات إلى رابط جديد</h1><p>ادخل من الرابط الجديد بالكود الخاص بك.</p>
+          <a href="https://ahmed-quiz.ahmed-quiz.workers.dev/">افتح الرابط الجديد</a></body></html>
+          HTML
+          sed -i 's/^          //' /tmp/moved.html
+          for d in grade4 grade5-new; do
+            for f in $d/lesson-*.html $d/c-*.html; do cp /tmp/moved.html "$f"; done
+            git rm -r -q $d/data
+          done
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "grade4 and grade5-new moved to gated hub"
+          git push
